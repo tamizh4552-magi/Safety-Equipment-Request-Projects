@@ -1,186 +1,263 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Safety Equipment Request Form</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Safety Equipment Request Form</title>
 
-    <!-- Font Awesome Icons -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.1/css/all.min.css">
+<!-- Font Awesome -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
 
-    <style>
-        *{
-            margin:0;
-            padding:0;
-            box-sizing:border-box;
-            font-family:Arial, Helvetica, sans-serif;
-        }
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, Helvetica, sans-serif;
+}
 
-        body{
-            background:#f4f6f9;
-            display:flex;
-            justify-content:center;
-            align-items:center;
-            min-height:100vh;
-        }
+body{
+    background:#f4f6f9;
+    padding:30px 15px;
+}
 
-        .container{
-            width:700px;
-            background:#fff;
-            padding:30px;
-            border-radius:10px;
-            box-shadow:0 5px 15px rgba(0,0,0,0.2);
-        }
+.container{
+    max-width:850px;
+    margin:auto;
+    background:#fff;
+    border-radius:12px;
+    box-shadow:0 5px 20px rgba(0,0,0,.15);
+    overflow:hidden;
+}
 
-        h2{
-            text-align:center;
-            color:#0d6efd;
-            margin-bottom:20px;
-        }
+/* Header */
+.header{
+    background:#0d6efd;
+    color:#fff;
+    padding:18px 25px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
 
-        .login{
-            text-align:right;
-            margin-bottom:15px;
-        }
+.header h2{
+    font-size:24px;
+}
 
-        .login a{
-            text-decoration:none;
-            color:#0d6efd;
-            font-weight:bold;
-        }
+.login{
+    color:#fff;
+    text-decoration:none;
+    font-size:18px;
+}
 
-        .login i{
-            margin-right:5px;
-        }
+.login i{
+    margin-right:6px;
+}
 
-        .form-group{
-            margin-bottom:15px;
-        }
+/* Form */
+form{
+    padding:25px;
+}
 
-        label{
-            display:block;
-            margin-bottom:5px;
-            font-weight:bold;
-        }
+.row{
+    display:flex;
+    gap:20px;
+}
 
-        input, select, textarea{
-            width:100%;
-            padding:10px;
-            border:1px solid #ccc;
-            border-radius:5px;
-            font-size:15px;
-        }
+.col{
+    flex:1;
+}
 
-        textarea{
-            resize:vertical;
-        }
+.form-group{
+    margin-bottom:18px;
+}
 
-        .row{
-            display:flex;
-            gap:15px;
-        }
+label{
+    display:block;
+    margin-bottom:8px;
+    font-weight:bold;
+    color:#333;
+}
 
-        .col{
-            flex:1;
-        }
+input,
+select,
+textarea{
+    width:100%;
+    padding:12px;
+    border:1px solid #ccc;
+    border-radius:8px;
+    font-size:15px;
+}
 
-        button{
-            width:100%;
-            background:#198754;
-            color:#fff;
-            border:none;
-            padding:12px;
-            font-size:16px;
-            border-radius:5px;
-            cursor:pointer;
-        }
+textarea{
+    resize:vertical;
+}
 
-        button:hover{
-            background:#157347;
-        }
-    </style>
+button{
+    width:100%;
+    background:#198754;
+    color:#fff;
+    border:none;
+    padding:14px;
+    font-size:17px;
+    border-radius:8px;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#157347;
+}
+
+.footer{
+    text-align:center;
+    padding:15px;
+    color:#777;
+    border-top:1px solid #eee;
+}
+
+/* Mobile */
+@media(max-width:768px){
+
+body{
+    padding:10px;
+}
+
+.row{
+    flex-direction:column;
+    gap:0;
+}
+
+.header{
+    padding:15px;
+}
+
+.header h2{
+    font-size:18px;
+}
+
+.login{
+    font-size:16px;
+}
+
+form{
+    padding:18px;
+}
+
+input,
+select,
+textarea,
+button{
+    font-size:14px;
+}
+
+}
+</style>
+
 </head>
 <body>
 
 <div class="container">
 
-    <!-- Login Icon -->
-    <div class="login">
-        <a href="login.html">
-            <i class="fa-solid fa-right-to-bracket"></i> Login
-        </a>
-    </div>
+<div class="header">
+<h2><i class="fa-solid fa-helmet-safety"></i> Safety Equipment Request</h2>
 
-    <h2>Safety Equipment Request Form</h2>
+<a href="login.html" class="login">
+<i class="fa-solid fa-right-to-bracket"></i> Login
+</a>
 
-    <form action="submit.php" method="post">
+</div>
 
-        <div class="row">
-            <div class="col form-group">
-                <label>Employee Name</label>
-                <input type="text" name="employee_name" required>
-            </div>
+<form action="submit.php" method="post">
 
-            <div class="col form-group">
-                <label>Employee ID</label>
-                <input type="text" name="employee_id" required>
-            </div>
-        </div>
+<div class="row">
 
-        <div class="row">
-            <div class="col form-group">
-                <label>Department</label>
-                <input type="text" name="department" required>
-            </div>
+<div class="col">
+<div class="form-group">
+<label>Employee Name</label>
+<input type="text" name="name" required>
+</div>
+</div>
 
-            <div class="col form-group">
-                <label>Date</label>
-                <input type="date" name="request_date" required>
-            </div>
-        </div>
+<div class="col">
+<div class="form-group">
+<label>Employee ID</label>
+<input type="text" name="empid" required>
+</div>
+</div>
 
-        <div class="form-group">
-            <label>Safety Equipment Required</label>
-            <select name="equipment" required>
-                <option value="">-- Select Equipment --</option>
-                <option>Safety Helmet</option>
-                <option>Safety Shoes</option>
-                <option>Safety Gloves</option>
-                <option>Safety Goggles</option>
-                <option>Reflective Jacket</option>
-                <option>Ear Protection</option>
-                <option>Face Shield</option>
-                <option>Respirator Mask</option>
-            </select>
-        </div>
+</div>
 
-        <div class="row">
-            <div class="col form-group">
-                <label>Quantity</label>
-                <input type="number" name="quantity" min="1" required>
-            </div>
+<div class="row">
 
-            <div class="col form-group">
-                <label>Priority</label>
-                <select name="priority">
-                    <option>Low</option>
-                    <option>Medium</option>
-                    <option>High</option>
-                    <option>Urgent</option>
-                </select>
-            </div>
-        </div>
+<div class="col">
+<div class="form-group">
+<label>Department</label>
+<input type="text" name="department" required>
+</div>
+</div>
 
-        <div class="form-group">
-            <label>Reason for Request</label>
-            <textarea name="reason" rows="4" placeholder="Enter reason..." required></textarea>
-        </div>
+<div class="col">
+<div class="form-group">
+<label>Request Date</label>
+<input type="date" name="date" required>
+</div>
+</div>
 
-        <button type="submit">
-            <i class="fa-solid fa-paper-plane"></i> Submit Request
-        </button>
+</div>
 
-    </form>
+<div class="row">
+
+<div class="col">
+<div class="form-group">
+<label>Equipment</label>
+<select name="equipment" required>
+<option value="">Select Equipment</option>
+<option>Safety Helmet</option>
+<option>Safety Shoes</option>
+<option>Safety Gloves</option>
+<option>Safety Goggles</option>
+<option>Reflective Jacket</option>
+<option>Face Shield</option>
+<option>Ear Protection</option>
+<option>Respirator</option>
+</select>
+</div>
+</div>
+
+<div class="col">
+<div class="form-group">
+<label>Quantity</label>
+<input type="number" name="quantity" min="1" required>
+</div>
+</div>
+
+</div>
+
+<div class="form-group">
+<label>Priority</label>
+<select name="priority">
+<option>Low</option>
+<option>Medium</option>
+<option>High</option>
+<option>Urgent</option>
+</select>
+</div>
+
+<div class="form-group">
+<label>Reason for Request</label>
+<textarea rows="4" name="reason" required></textarea>
+</div>
+
+<button type="submit">
+<i class="fa-solid fa-paper-plane"></i>
+Submit Request
+</button>
+
+</form>
+
+<div class="footer">
+© 2026 Safety Equipment Request Form
+</div>
 
 </div>
 
